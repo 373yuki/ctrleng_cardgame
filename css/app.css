@@ -1,0 +1,239 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #111317);
+  --bg2: light-dark(#f2f4f8, #1a1d23);
+  --card: light-dark(#ffffff, #20232b);
+  --ink: light-dark(#14161b, #eef0f4);
+  --mute: light-dark(#5d6472, #9aa2b1);
+  --line: light-dark(#dfe3ea, #30343e);
+  --acc: #2b50ff;
+  --acc-d: #1a35c4;
+  --acc-ink: #ffffff;
+  --gold: #f2a20c;
+  --good: #12a150;
+  --bad: #e5383b;
+  --k-gain: #f08c00;
+  --k-curse: #8c52ff;
+  --k-pole: #2b50ff;
+  --k-zero: #0fa3a3;
+  --k-mine: #e5383b;
+  --k-disarm: #12a150;
+  --r: 16px;
+  --font: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --disp: "Dela Gothic One", "Hiragino Sans", system-ui, sans-serif;
+  --math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100% }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 500 16px/1.55 var(--font); overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; cursor: pointer }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px }
+#app { max-width: 560px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column }
+h1, h2, h3 { margin: 0; line-height: 1.15 }
+i.s, .m i { font-family: var(--math); font-style: italic; font-weight: 400 }
+.m { font-family: var(--math); white-space: nowrap }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1 }
+.fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px }
+.fr > span:last-child { padding: 1px 3px 0 }
+
+/* ---------- buttons ---------- */
+.btn {
+  min-height: 48px; padding: 10px 20px; border-radius: 14px; border: 0;
+  background: var(--acc); color: var(--acc-ink); font-weight: 700;
+  box-shadow: 0 4px 0 var(--acc-d); transition: transform .08s, box-shadow .08s;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--acc-d) }
+.btn:disabled { background: var(--line); color: var(--mute); box-shadow: 0 4px 0 color-mix(in srgb, var(--line) 70%, #000) }
+.btn.ghost { background: var(--card); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line) }
+.btn.ghost:active { box-shadow: 0 1px 0 var(--line) }
+.icon { width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); display: grid; place-items: center; font-weight: 700; padding: 0 }
+.seg { display: flex; background: var(--bg2); border-radius: 12px; padding: 3px; gap: 3px }
+.seg button { flex: 1; min-height: 38px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; color: var(--mute); padding: 0 10px }
+.seg button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .12) }
+
+/* ---------- home ---------- */
+.hero { position: relative; padding: 28px 20px 8px; overflow: hidden }
+.hero h1 { font: 400 clamp(40px, 12vw, 56px)/1.05 var(--disp); letter-spacing: .02em }
+.hero p { margin: 10px 0 0; color: var(--mute); max-width: 30em }
+.hero svg { display: block; width: 100%; height: auto; margin-top: 10px }
+.fan { display: flex; justify-content: center; margin: 4px 0 18px; height: 120px }
+.fan .card { width: 74px; position: relative; transform-origin: 50% 120% }
+.home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 8px 20px 4px }
+.home-actions .btn { min-height: 64px; font-size: 18px }
+.home-actions small { display: block; font-weight: 500; font-size: 13px; opacity: .85 }
+.chapters { padding: 20px 20px 40px; display: grid; gap: 22px }
+.chap h2 { font-size: 18px; display: flex; gap: 10px; align-items: baseline }
+.chap h2 b { color: var(--acc); font-size: 14px }
+.chap p { margin: 2px 0 10px; color: var(--mute); font-size: 14px }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+.tile { text-align: left; border: 2px solid var(--line); border-radius: var(--r); background: var(--card); padding: 12px 14px; min-height: 76px; box-shadow: 0 3px 0 var(--line); display: grid; gap: 4px }
+.tile:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line) }
+.tile b { font-size: 15px; line-height: 1.3 }
+.tile span { font-size: 13px; color: var(--mute) }
+.tile[disabled] { opacity: .45 }
+.tile.next { border-color: var(--acc); box-shadow: 0 3px 0 var(--acc) }
+.stars { color: var(--gold); letter-spacing: 2px; font-size: 14px }
+.stars .off { color: var(--line) }
+
+/* ---------- play ---------- */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px) }
+.bar .t { flex: 1; display: grid; line-height: 1.25 }
+.bar .t small { color: var(--mute); font-size: 13px }
+.bar .t b { font-size: 16px }
+.mission { margin: 4px 16px 0; padding: 12px 14px; border-radius: var(--r); background: var(--bg2); font-weight: 700; font-size: 15px; display: flex; gap: 10px; align-items: center }
+.mission .target { flex: none; font: 700 12px var(--font); color: var(--acc); background: var(--card); border-radius: 10px; padding: 6px 8px; text-align: center; line-height: 1.2 }
+
+.diagram { margin: 12px 16px 0; padding: 14px 12px; border-radius: 20px; background: var(--card); border: 2px solid var(--line) }
+.dg-row { display: flex; align-items: center; gap: 6px }
+.dg-io { font: italic 400 18px var(--math); color: var(--mute); flex: none; width: 18px; text-align: center }
+.dg-arrow { flex: none; color: var(--mute); font-size: 14px }
+.zone { flex: 1; display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 14px; border: 2px dashed transparent }
+.zone.on { border-color: color-mix(in srgb, var(--acc) 45%, transparent); background: color-mix(in srgb, var(--acc) 6%, transparent) }
+.zone-l { font-size: 12px; font-weight: 700; color: var(--mute); margin: 8px 0 2px 26px }
+.zone-l b { color: var(--acc) }
+.op { flex: none; color: var(--mute); font-family: var(--math); font-size: 18px }
+.slot { flex: 1; aspect-ratio: 5/6; max-width: 64px; border-radius: 10px; border: 2px dashed var(--line); background: transparent; display: grid; place-items: center; padding: 2px; font-size: 13px; color: var(--mute) }
+.slot.full { border-style: solid; border-color: var(--k); background: color-mix(in srgb, var(--k) 12%, var(--card)); color: var(--ink); font-size: 13px }
+.slot.full .m { font-size: 13px }
+.slot.bad { animation: shake .3s }
+.fb-ret { display: flex; align-items: center; gap: 6px; margin: 4px 0 0 24px }
+.fb-ret .zone { flex: 0 0 auto; padding: 4px }
+.fb-ret .slot { width: 56px; flex: none }
+.fb-line { flex: 1; height: 2px; background: var(--line); position: relative }
+.sum { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--mute); display: grid; place-items: center; font-size: 13px; color: var(--mute); line-height: 1 }
+.aid { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--bg2); font-weight: 700 }
+.chip.good { background: color-mix(in srgb, var(--good) 14%, var(--card)); color: var(--good) }
+.chip.bad { background: color-mix(in srgb, var(--bad) 14%, var(--card)); color: var(--bad) }
+
+.pf { border-radius: 14px; background: var(--bg2); padding: 8px 10px; display: grid; gap: 4px }
+.pf label, .pf > span { font-size: 13px; font-weight: 700; color: var(--mute) }
+.pf input { width: 100%; font: 700 18px var(--font); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--card); color: var(--ink); min-height: 44px }
+.pf .seg { background: var(--card) }
+.pf .seg button[aria-pressed=true] { background: var(--acc); color: #fff }
+
+.tray { margin: 14px 16px 0; padding-bottom: 110px }
+.pq { margin: 14px 0 }
+.pq b { display: block; margin-bottom: 8px }
+.opts { display: flex; flex-wrap: wrap; gap: 8px }
+.opt { min-height: 46px; min-width: 64px; padding: 0 16px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); font-weight: 700; font-size: 16px }
+.opt[aria-pressed=true] { background: var(--acc); border-color: var(--acc); color: #fff }
+.ck b small { display: block; font-size: 12px; color: var(--bad) }
+.tray h3 { font-size: 14px; color: var(--mute); margin: 10px 0 6px; display: flex; justify-content: space-between }
+.grid5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px }
+.hand { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px }
+.hand .card:first-child { grid-column: 2 }
+
+/* ---------- card ---------- */
+.card {
+  --k: var(--line);
+  position: relative; aspect-ratio: 5/7; border-radius: 14px; padding: 6px 4px;
+  border: 2px solid color-mix(in srgb, var(--k) 55%, var(--line));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--k) 16%, var(--card)), var(--card) 55%);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--k) 40%, var(--line));
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center;
+  transition: transform .15s, opacity .15s;
+}
+button.card:active { transform: translateY(2px) }
+.card .kd { font-size: 11px; font-weight: 700; color: var(--k); line-height: 1.2; white-space: nowrap }
+.card .face { align-self: center; font-size: clamp(14px, 4.2vw, 19px); color: var(--ink) }
+.card .face.big { font-size: clamp(18px, 5.6vw, 26px) }
+.card .bd { font-size: 11px; line-height: 1.25; color: var(--mute); font-weight: 700 }
+.card.used { opacity: .28; transform: scale(.94) }
+.card.must::after { content: "必須"; position: absolute; top: -8px; right: -6px; font-size: 11px; font-weight: 700; background: var(--ink); color: var(--bg); border-radius: 6px; padding: 1px 5px }
+.k-gain { --k: var(--k-gain) } .k-curse { --k: var(--k-curse) } .k-pole { --k: var(--k-pole) }
+.k-zero { --k: var(--k-zero) } .k-mine { --k: var(--k-mine) } .k-disarm { --k: var(--k-disarm) }
+
+/* ---------- bottom bar ---------- */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--line) }
+.dock > div { max-width: 528px; margin: 0 auto; display: flex; gap: 10px; align-items: center }
+.dock .btn.go { flex: 1 }
+.dock .note { font-size: 13px; color: var(--mute); text-align: center; margin: 0 0 6px }
+
+/* ---------- sheet ---------- */
+.sheet-bg { position: fixed; inset: 0; z-index: 20; background: rgb(10 12 18 / .45); display: flex; align-items: flex-end; justify-content: center; animation: fade .2s }
+.sheet { width: 100%; max-width: 560px; max-height: 86%; overflow: auto; background: var(--bg); border-radius: 24px 24px 0 0; padding: 10px 18px calc(20px + env(safe-area-inset-bottom, 0px)); animation: up .25s ease-out }
+.sheet .grab { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px }
+.sheet h2 { font-size: 20px; margin-bottom: 4px }
+.sheet .sub { color: var(--mute); font-size: 14px; margin: 0 0 12px }
+.claims { display: grid; gap: 8px; margin: 10px 0 14px }
+.claim { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--bg2) }
+.claim > div { flex: 1 }
+.claim b { display: block; font-size: 16px }
+.claim small { display: block; color: var(--mute); font-size: 13px; line-height: 1.45; margin-top: 2px }
+.flag { flex: none; min-height: 40px; border-radius: 10px; border: 2px solid var(--line); background: var(--card); font-weight: 700; font-size: 13px; padding: 0 10px }
+.flag[aria-pressed=true] { border-color: var(--bad); color: #fff; background: var(--bad) }
+.mini-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 8px 0 }
+.mini-cards .card { padding: 4px 2px }
+.mini-cards .card .bd { display: none }
+.mini-cards.wb .card .bd { display: block; font-size: 10px }
+.sheet .row { display: flex; gap: 10px; margin-top: 8px }
+.sheet .row .btn { flex: 1 }
+.hint { padding: 12px 14px; border-radius: 14px; background: var(--bg2); margin: 8px 0; font-weight: 700 }
+.hint small { display: block; color: var(--mute); font-weight: 700; font-size: 12px }
+.rules ol { padding-left: 1.3em; margin: 6px 0 }
+.rules li { margin: 6px 0 }
+
+/* ---------- result ---------- */
+.res { padding: 8px 16px 120px; display: grid; gap: 14px }
+.verdict { text-align: center; padding: 18px 12px 6px }
+.verdict .big { font: 400 clamp(30px, 9vw, 44px)/1.1 var(--disp) }
+.verdict .stars { font-size: 34px; letter-spacing: 6px; margin-top: 6px }
+.verdict .sub { color: var(--mute); margin-top: 6px }
+.verdict.fail .big { color: var(--bad) }
+.verdict.win .big { color: var(--acc) }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.fig { border-radius: var(--r); background: var(--bg2); padding: 12px 14px }
+.fig span { font-size: 13px; color: var(--mute); font-weight: 700 }
+.fig b { display: block; font: 400 28px/1.15 var(--disp) }
+.fig small { color: var(--mute); font-size: 13px }
+.panel { border-radius: 20px; border: 2px solid var(--line); padding: 14px; background: var(--card) }
+.panel h3 { font-size: 16px; margin-bottom: 8px }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible }
+.chart .me { stroke: var(--acc); stroke-width: 3; fill: none; stroke-linejoin: round }
+.chart .best { stroke: var(--gold); stroke-width: 2.5; fill: none; stroke-dasharray: 6 5 }
+.chart .tgt { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 3 4 }
+.chart .band { fill: color-mix(in srgb, var(--acc) 12%, transparent) }
+.chart .ax { stroke: var(--line); stroke-width: 1 }
+.chart text { fill: var(--mute); font: 700 11px var(--font) }
+.chart .lme { fill: var(--acc) } .chart .lbest { fill: var(--gold) }
+.chart .ts { stroke: var(--acc); stroke-width: 1.5; stroke-dasharray: 2 3 }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s ease-out forwards }
+.checks { display: grid; gap: 6px }
+.ck { display: grid; grid-template-columns: 1fr auto auto 28px; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--bg2); font-size: 15px }
+.ck span { color: var(--mute); font-size: 13px; text-align: right }
+.ck em { font-style: normal; font-weight: 700; text-align: right }
+.ok { color: var(--good); font-weight: 700; text-align: center } .ng { color: var(--bad); font-weight: 700; text-align: center }
+.tip { border-radius: 20px; padding: 16px; background: var(--acc); color: #fff }
+.tip h3 { font-size: 15px; opacity: .85; margin-bottom: 6px }
+.tip p { margin: 0; font-weight: 700; font-size: 16px }
+.tip .m { color: #fff }
+.learn { border-radius: 20px; padding: 16px; background: var(--bg2) }
+.learn h3 { font-size: 15px; color: var(--acc); margin-bottom: 4px }
+.learn p { margin: 0 }
+.fail { border-radius: 16px; padding: 12px 14px; background: color-mix(in srgb, var(--bad) 10%, var(--card)); border: 2px solid color-mix(in srgb, var(--bad) 40%, transparent); font-size: 15px }
+details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; list-style: none; display: flex; justify-content: space-between }
+details.panel summary::after { content: "＋"; color: var(--mute) }
+details.panel[open] summary::after { content: "−" }
+.tf { font-size: 18px; overflow-x: auto; padding: 6px 0 }
+.pz svg { display: block; width: 100%; height: auto }
+.pz .rhp { fill: color-mix(in srgb, var(--bad) 9%, transparent) }
+.pz text { fill: var(--mute); font: 700 11px var(--font) }
+.res-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px }
+
+@keyframes draw { to { stroke-dashoffset: 0 } }
+@keyframes up { from { transform: translateY(40px); opacity: 0 } }
+@keyframes fade { from { opacity: 0 } }
+@keyframes shake { 30% { transform: translateX(-4px) } 70% { transform: translateX(4px) } }
+@keyframes pop { from { transform: scale(.6); opacity: 0 } }
+.verdict .stars span { display: inline-block; animation: pop .4s backwards }
+.verdict .stars span:nth-child(2) { animation-delay: .15s } .verdict .stars span:nth-child(3) { animation-delay: .3s }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } .draw { stroke-dashoffset: 0 } }
+@media (min-width: 600px) { .card .face { font-size: 20px } .card .face.big { font-size: 26px } }
